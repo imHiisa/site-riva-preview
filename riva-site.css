@@ -3233,6 +3233,7 @@ body:not(.catalog-page) .catalog-search { display: none; }
 .account-user-card strong { font-size: 13px; }
 .account-user-card small { margin-top: 3px; color: var(--muted); font-size: 10px; }
 .account-menu { display: grid; gap: 5px; }
+.account-menu-scrollbar { display: none; }
 .account-menu button { display: flex; min-height: 44px; align-items: center; justify-content: space-between; gap: 10px; padding: 0 11px; border: 0; border-radius: 3px; background: transparent; color: var(--ink); cursor: pointer; text-align: left; font: 600 12px var(--body); }
 .account-menu button:hover,.account-menu button.active { background: #e7edf5; color: var(--blue); }
 .account-menu button span { display: grid; min-width: 22px; height: 22px; place-items: center; border-radius: 50%; background: var(--blue); color: #fff; font-size: 10px; }
@@ -3496,10 +3497,12 @@ body:not(.catalog-page) .catalog-search { display: none; }
   .account-modal.is-signed-in .account-session { min-height: calc(100dvh - 82px); grid-template-columns: minmax(0,1fr); grid-template-rows: auto minmax(0,1fr); overflow: visible; }
   .account-sidebar { overflow: visible; padding: 15px 14px 10px; border-right: 0; border-bottom: 1px solid var(--line); }
   .account-user-card { margin-bottom: 10px; }
-  .account-menu { display: flex; flex-flow: row nowrap; gap: 5px; overflow-x: scroll; overflow-y: hidden; padding: 0 0 8px; scrollbar-width: thin; scrollbar-color: var(--blue) #dfe5ee; -webkit-overflow-scrolling: touch; }
-  .account-menu::-webkit-scrollbar { display: block; height: 7px; }
-  .account-menu::-webkit-scrollbar-track { border-radius: 99px; background: #dfe5ee; }
-  .account-menu::-webkit-scrollbar-thumb { border-radius: 99px; background: var(--blue); }
+  .account-menu { display: flex; flex-flow: row nowrap; gap: 5px; overflow-x: auto; overflow-y: hidden; padding: 0 0 5px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .account-menu::-webkit-scrollbar { display: none; width: 0; height: 0; }
+  .account-menu-scrollbar { position: relative; display: block; width: 100%; height: 7px; margin: 1px 0 3px; overflow: hidden; border-radius: 99px; background: #dfe5ee; cursor: pointer; touch-action: none; }
+  .account-menu-scrollbar[hidden] { display: none; }
+  .account-menu-scrollbar-thumb { position: absolute; top: 0; left: 0; display: block; height: 100%; min-width: 30px; border-radius: inherit; background: var(--blue); transition: background-color 140ms ease; }
+  .account-menu-scrollbar:hover .account-menu-scrollbar-thumb { background: var(--blue-bright); }
   .account-menu button { min-height: 38px; flex: 0 0 auto; padding: 0 10px; background: #fff; white-space: nowrap; }
   .account-menu-end { display: flex; flex: 0 0 auto; align-items: center; gap: 4px; margin: 0 0 0 7px; padding: 0 0 0 7px; border: 0; border-left: 1px solid var(--line); }
   .account-content { overflow: visible; padding: 24px 17px 36px; }
