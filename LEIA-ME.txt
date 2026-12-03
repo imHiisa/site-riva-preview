@@ -1,17 +1,29 @@
-RIVA LAR & CONSTRUÇÃO — PRÉVIA DO SITE
+RIVA LAR & CONSTRUÇÃO
 
-CONTEÚDO
-- index.html: página inicial da prévia
-- riva-site.css: estilos, responsividade e ajustes de impressão
-- imagens/riva-site-assets/: imagens usadas pela página
+ARQUIVOS DO SITE
+- index.html: página inicial e vitrine
+- produtos.html: catálogo pesquisável com filtros
+- riva-site.css: estilos e responsividade
+- server.js: servidor Node.js compatível com a hospedagem de aplicativos da Hostinger
+- api/auth/: rotas de autenticação Google
+- imagens/: imagens utilizadas no site
 
-ABRIR A PRÉVIA
-Extraia o ZIP mantendo a estrutura de pastas. Abra index.html no navegador.
+PUBLICAR NA HOSTINGER
+1. Envie este projeto ao GitHub ou use o ZIP completo.
+2. No hPanel, acesse Sites → Adicionar site → Aplicação web Node.js e conecte o repositório ou envie o ZIP.
+3. Selecione Node.js 20 ou superior e defina server.js como arquivo de entrada. Não há comando de build; o comando de inicialização está em `npm start`.
+4. Cadastre GOOGLE_CLIENT_ID e RIVA_SESSION_SECRET nas variáveis de ambiente do aplicativo. Use um Client ID Web do Google e um segredo aleatório com pelo menos 32 caracteres. Não inclua esses valores no repositório.
+5. Cadastre RIVA_ADMIN_EMAILS com os e-mails Google autorizados a administrar a loja. Para mais de uma conta, separe os endereços com vírgulas. Não deixe essa variável vazia em produção.
+6. Configure no Google Cloud a origem JavaScript HTTPS do domínio publicado e faça o deploy.
 
-ENVIAR PARA A HOSTINGER
-Envie index.html, riva-site.css e a pasta imagens para a raiz pública do site, mantendo a mesma estrutura. A página depende dos caminhos relativos desses arquivos.
+O QUE JÁ ESTÁ PREPARADO
+- Aplicação Node.js com Express para servir as páginas, arquivos de imagem e rotas de autenticação.
+- Login Google com validação de token e cookie de sessão protegido.
+- Link “Gestão da loja” mantido no rodapé; o painel exige uma sessão Google e validação do e-mail em RIVA_ADMIN_EMAILS no servidor.
+- Catálogo, busca, carrinho, conta e painéis de gestão no front-end.
 
-LIMITES DESTA VERSÃO
-Esta é uma prévia demonstrativa. Produtos, preços e estoques precisam ser confirmados pela loja. Login, cadastro, gestão, carrinho e pedidos ficam armazenados apenas no navegador via localStorage. Não há backend, autenticação segura, gateway de pagamento ou integração real de entrega. Não use para receber pedidos ou pagamentos reais antes de conectar e configurar esses serviços.
+ANTES DE RECEBER PEDIDOS REAIS
+O catálogo e as configurações administrativas ainda são armazenados no navegador; não são compartilhados entre visitantes nem entre dispositivos. Para operar a loja, conecte uma base de dados persistente para produtos, estoque, contas e pedidos e integre um provedor de pagamento. Confirme preços, estoque, entrega, retirada e políticas com a Riva. Não use esta versão para processar vendas reais antes dessas integrações.
 
-As fontes e o ícone Pix são carregados de serviços externos e precisam de conexão com a internet. Se as fontes não carregarem, o site usa fontes alternativas.
+ABRIR LOCALMENTE
+O login Google precisa de uma origem HTTP/HTTPS e das variáveis de ambiente. Abrir o arquivo diretamente em `file://` não executa o servidor ou as APIs.
