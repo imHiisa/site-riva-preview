@@ -3322,13 +3322,14 @@ body:not(.catalog-page) .catalog-search { display: none; }
 .account-dialog,
 .account-modal.is-signed-in .account-dialog {
   display: flex;
-  width: min(1440px, 100%);
+  width: 100%;
+  max-width: none;
   min-height: 100dvh;
   height: auto;
   max-height: none;
   flex-direction: column;
   overflow: visible;
-  margin-inline: auto;
+  margin: 0;
   padding: 0;
   background: #fff;
   box-shadow: none;
@@ -3486,4 +3487,20 @@ body:not(.catalog-page) .catalog-search { display: none; }
   .account-status-card { min-height: 70px; }
   .account-photo-editor { align-items: flex-start; gap: 13px; }
   .account-photo-editor > img,.account-profile-initial { width: 64px; height: 64px; }
+}
+
+/* Navegação compacta da conta em telas estreitas, com indicador de rolagem visível */
+@media (max-width: 700px) {
+  .account-modal.is-signed-in { padding: 0; }
+  .account-modal.is-signed-in .account-dialog { width: 100%; min-height: 100dvh; height: auto; max-height: none; }
+  .account-modal.is-signed-in .account-session { min-height: calc(100dvh - 82px); grid-template-columns: minmax(0,1fr); grid-template-rows: auto minmax(0,1fr); overflow: visible; }
+  .account-sidebar { overflow: visible; padding: 15px 14px 10px; border-right: 0; border-bottom: 1px solid var(--line); }
+  .account-user-card { margin-bottom: 10px; }
+  .account-menu { display: flex; flex-flow: row nowrap; gap: 5px; overflow-x: scroll; overflow-y: hidden; padding: 0 0 8px; scrollbar-width: thin; scrollbar-color: var(--blue) #dfe5ee; -webkit-overflow-scrolling: touch; }
+  .account-menu::-webkit-scrollbar { display: block; height: 7px; }
+  .account-menu::-webkit-scrollbar-track { border-radius: 99px; background: #dfe5ee; }
+  .account-menu::-webkit-scrollbar-thumb { border-radius: 99px; background: var(--blue); }
+  .account-menu button { min-height: 38px; flex: 0 0 auto; padding: 0 10px; background: #fff; white-space: nowrap; }
+  .account-menu-end { display: flex; flex: 0 0 auto; align-items: center; gap: 4px; margin: 0 0 0 7px; padding: 0 0 0 7px; border: 0; border-left: 1px solid var(--line); }
+  .account-content { overflow: visible; padding: 24px 17px 36px; }
 }
